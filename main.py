@@ -14,6 +14,7 @@ LINE = "My AI coworker logged 87 times Marcus said 'per my last email' — 86 we
 
 
 def main() -> None:
+    assert len(LINE) <= 120, f"line is {len(LINE)} characters, over the 120 limit"
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"
